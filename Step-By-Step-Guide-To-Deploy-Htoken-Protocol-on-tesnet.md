@@ -20,7 +20,7 @@ contract FakePaxGold is ERC20 {
 
 ```
 
-`const FakePaxGold = artifacts.require("FakePaxGold");
+const FakePaxGold = artifacts.require("FakePaxGold");
 const HTokenFactory = artifacts.require("HTokenFactory");
 
 module.exports = async (deployer) => {
