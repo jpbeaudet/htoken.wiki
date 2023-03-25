@@ -16,11 +16,10 @@ Getting Started
 
 1.  Import the required dependencies:
 
-    jsCopy code
 
-    `import Web3 from 'web3';
+    import Web3 from 'web3';
     import hTokenFactoryABI from './abi/hTokenFactoryABI.json';
-    import hTokenABI from './abi/hTokenABI.json';`
+    import hTokenABI from './abi/hTokenABI.json';
 
 2.  Initialize the Web3 provider:
 
