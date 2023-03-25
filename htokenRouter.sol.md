@@ -16,7 +16,6 @@ Functions
 
 The constructor initializes the HTokenRouter contract with the HTokenFactory contract address.
 
-solidityCopy code
 
 `constructor(HTokenFactory _factory)`
 
@@ -24,7 +23,6 @@ solidityCopy code
 
 The `isValidHTK` function checks if the given HToken address is valid by comparing it with the HToken address stored in the factory contract.
 
-solidityCopy code
 
 `function isValidHTK(address htk) public view returns (bool)`
 
@@ -32,13 +30,14 @@ solidityCopy code
 
 The `swapExactHTKForHTK` function allows users to swap one HToken for another by specifying the HToken addresses and the amount to swap. The function ensures that both HToken addresses are valid and that the user has enough balance of the `fromHTK` token.
 
-solidityCopy code
+```
 
-`function swapExactHTKForHTK(
+function swapExactHTKForHTK(
     address fromHTK,
     uint256 fromAmount,
     address toHTK
-) public`
+) public
+```
 
 Events
 ------
@@ -47,15 +46,15 @@ Events
 
 Emitted when a successful swap between two HTokens occurs.
 
-solidityCopy code
+```
 
-`event Swap(
+event Swap(
     address indexed user,
     uint256 amount,
     address indexed fromHTK,
     address indexed toHTK,
     uint256 toAmount
-)`
+)
 
 Prerequisites
 -------------
