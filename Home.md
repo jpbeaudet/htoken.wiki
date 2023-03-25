@@ -1,4 +1,4 @@
-HToken Protocol: A Peer-to-Peer Gold-Backed Token System
+# HToken Protocol: A Peer-to-Peer Gold-Backed Token System
 
 1\. Introduction
 ================
