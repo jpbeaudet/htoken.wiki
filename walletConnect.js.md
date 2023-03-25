@@ -15,9 +15,9 @@ Usage
 Example
 -------
 
-htmlCopy code
+```
 
-`<!DOCTYPE html>
+<!DOCTYPE html>
 <html>
   <head>
     <title>WalletConnect Example</title>
@@ -28,11 +28,12 @@ htmlCopy code
 
     <script src="walletConnect.js"></script>
   </body>
-</html>`
+</html>
+```
 
-javascriptCopy code
+```
 
-`document.getElementById("connect-wallet-button").addEventListener("click", () => {
+document.getElementById("connect-wallet-button").addEventListener("click", () => {
   connectWallet();
 });
 
@@ -66,6 +67,7 @@ connectWalletButton.addEventListener("click", async () => {
     connectedWalletAddress.innerText = accounts[0];
     // Add code to handle connected wallet address
   }
-});`
+});
+```
 
 This example code will display a button to connect to a wallet using WalletConnect. When the user clicks on the button, it will open a modal to connect to a wallet. After the user connects to a wallet, the code will display the connected wallet address in the `connected-wallet-address` element. You can add your own code to handle the connected wallet address.
