@@ -14,9 +14,9 @@ How to use
 
 ### Example
 
-htmlCopy code
+```
 
-`<!-- Include Web3.js -->
+<!-- Include Web3.js -->
 <script src="https://cdn.jsdelivr.net/npm/web3@1.5.2/dist/web3.min.js"></script>
 
 <!-- Include createHTK.js -->
@@ -31,7 +31,8 @@ htmlCopy code
   <input type="text" name="htk-symbol" id="htk-symbol" />
 
   <button type="submit">Create HToken</button>
-</form>`
+</form>
+```
 
 Code explanation
 ----------------
