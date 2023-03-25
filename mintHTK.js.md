@@ -24,27 +24,29 @@ Getting Started
 
 2.  Initialize the Web3 provider:
 
-    jsCopy code
+```
 
-    `let web3 = window.web3;
+    let web3 = window.web3;
     if (typeof web3 !== 'undefined') {
       web3 = new Web3(web3.currentProvider);
     } else {
       web3 = new Web3(new Web3.providers.HttpProvider("http://localhost:8545"));
-    }`
+    }
+```
 
 3.  Initialize the HTK factory contract:
 
-    jsCopy code
+    ```
 
-    `const hTokenFactoryAddress = "0x123..."; // Enter the address of your deployed HTK factory
-    const hTokenFactory = new web3.eth.Contract(hTokenFactoryABI, hTokenFactoryAddress);`
+    const hTokenFactoryAddress = "0x123..."; // Enter the address of your deployed HTK factory
+    const hTokenFactory = new web3.eth.Contract(hTokenFactoryABI, hTokenFactoryAddress);
+```
 
 4.  Get a list of existing HTK tokens and add them as options to a select element:
 
-    jsCopy code
+    ```
 
-    `const select = document.getElementById("mint-HTKSelect");
+    const select = document.getElementById("mint-HTKSelect");
     hTokenFactory.methods.getHTokenCount().call().then(count => {
       for (let i = 0; i < count; i++) {
         hTokenFactory.methods.getHTokenAtIndex(i).call().then(address => {
@@ -57,13 +59,14 @@ Getting Started
           });
         });
       }
-    });`
+    });
+```
 
 5.  Handle the form submission to mint HTK:
 
-    jsCopy code
+   ```
 
-    `const form = document.getElementById("mintHTKForm");
+    const form = document.getElementById("mintHTKForm");
     form.addEventListener("submit", event => {
       event.preventDefault();
       const address = select.value;
@@ -93,7 +96,8 @@ Getting Started
             });
         }
       });
-    });`
+    });
+```
 
 Usage
 -----
@@ -108,9 +112,9 @@ To use this code, you will need to replace the following values with your own:
 
 Once you have updated the values above, you can run the script by including it in your HTML file with a script tag, like so:
 
-htmlCopy code
+```
 
-`<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -133,7 +137,8 @@ htmlCopy code
   <script src="abi/hTokenABI.json"></script>
   <script src="mintHTK.js"></script>
 </body>
-</html>`
+</html>
+```
 
 When the user submits the form, the `mintHTK.js` script will:
 
