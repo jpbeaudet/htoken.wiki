@@ -2,7 +2,8 @@
 
 solidityCopy code
 
-`pragma solidity ^0.8.0;
+```
+pragma solidity ^0.8.0;
 
 import "@openzeppelin/contracts/token/ERC20/ERC20.sol";
 
@@ -10,13 +11,14 @@ contract FakePaxGold is ERC20 {
     constructor(uint256 initialSupply) ERC20("Fake Pax Gold", "FPAXG") {
         _mint(msg.sender, initialSupply);
     }
-}`
+}
+```
 
 1.  Deploy the FakePaxGold contract on a testnet using Remix or Truffle, and take note of the contract address.
 
 2.  Deploy the HTokenFactory contract with the FakePaxGold contract address as a constructor argument.
 
-javascriptCopy code
+```
 
 `const FakePaxGold = artifacts.require("FakePaxGold");
 const HTokenFactory = artifacts.require("HTokenFactory");
@@ -26,26 +28,28 @@ module.exports = async (deployer) => {
   const fakePaxGoldInstance = await FakePaxGold.deployed();
 
   await deployer.deploy(HTokenFactory, fakePaxGoldInstance.address);
-};`
+};
+```
 
 1.  Deploy the HTokenRouter contract using the HTokenFactory contract address as a constructor argument.
 
-javascriptCopy code
+```
 
-`const HTokenFactory = artifacts.require("HTokenFactory");
+const HTokenFactory = artifacts.require("HTokenFactory");
 const HTokenRouter = artifacts.require("HTokenRouter");
 
 module.exports = async (deployer) => {
   const hTokenFactoryInstance = await HTokenFactory.deployed();
 
   await deployer.deploy(HTokenRouter, hTokenFactoryInstance.address);
-};`
+};
+```
 
 1.  Interact with the deployed contracts to create the first and second HTokens.
 
-javascriptCopy code
+```
 
-`const HTokenFactory = artifacts.require("HTokenFactory");
+const HTokenFactory = artifacts.require("HTokenFactory");
 const FakePaxGold = artifacts.require("FakePaxGold");
 
 // Replace these values with the actual addresses of the deployed contracts
@@ -67,7 +71,8 @@ const hTokenFactoryAddress = "0x456...";
 
   // Create the second HToken
   await hTokenFactoryInstance.createHToken("HToken 2", "HT2", "100000000000000000000", "1000000000000000000000"); // 100 FPAXG and 1,000 HT2
-})();`
+})();
+```
 
 1.  Once the first and second HTokens are deployed, you can perform all other tests using the deployed contracts.
 
