@@ -1,98 +1,49 @@
 HTokenFactory
 =============
 
-`HTokenFactory` is a factory contract that allows users to create new instances of the `HToken` contract, each representing a gold-backed token. Users can create new HToken instances by providing a name and a symbol, as well as depositing a minimum amount of PAX Gold (PAXG) tokens.
+`HTokenFactory` is a smart contract that allows users to create HToken instances backed by the PAX Gold ERC20 token. It is built on the Ethereum blockchain using Solidity programming language.
 
-Features
---------
+Contract Overview
+-----------------
 
--   Allows users to create new instances of HToken with a unique name and symbol.
--   Stores metadata of all created HTokens.
--   Provides functions to query HTokens by index, name, or symbol.
+### Variables
 
-Functions
----------
+-   `paxGold`: A public variable representing the PAX Gold ERC20 token.
+-   `hTokenIndexToData`: A mapping that stores HToken data by index.
+-   `hTokenNameToIndex`: A mapping that stores the index of an HToken by its name.
+-   `hTokenSymbolToIndex`: A mapping that stores the index of an HToken by its symbol.
+-   `hTokenAddressToIndex`: A mapping that stores the index of an HToken by its address.
+-   `hTokenCount`: A public variable representing the total number of HToken instances.
+
+### Structs
+
+-   `HTokenData`: A struct to store HToken data, including its address, name, symbol, and existence status.
+
+### Events
+
+-   `HTokenCreated`: An event emitted when an HToken is created, containing the HToken address, name, and symbol.
 
 ### Constructor
 
-The constructor initializes the HTokenFactory contract with the PAX Gold (PAXG) token address, burn fee, max burn fee, and minimum deposit required to create a new HToken.
+-   `constructor(IERC20 _paxGold)`: Initializes the `HTokenFactory` contract with the address of the PAX Gold ERC20 token.
 
-```
+### Functions
 
-constructor(
-    IERC20 _paxGold,
-    uint256 _burnFee,
-    uint256 _maxBurnFee,
-    uint256 _minDeposit
-)
-```
+-   `createHToken(string memory name, string memory symbol, uint256 initialDeposit, uint256 initialSupply) public`: Creates a new HToken instance, validating the input parameters, creating the HToken, transferring the initial deposit of PAX Gold, and storing the HToken data in the mappings.
 
-### createHToken
+-   `getHTokenCount() public view returns (uint256)`: Returns the total count of HToken instances.
 
-The `createHToken` function allows users to create a new HToken instance by providing a unique name and symbol. Users must also deposit the minimum required amount of PAXG tokens.
+-   `getHTokenDetailsByIndex(uint256 index) public view returns (address, string memory, string memory)`: Returns the HToken address, name, and symbol by index.
 
+-   `getHTokenIndexByAddress(address target) public view returns (uint256)`: Returns the index of an HToken by its address.
 
-`function createHToken(string memory name, string memory symbol) public`
+-   `getHTokenByName(string memory name) public view returns (address)`: Returns the address of an HToken by its name.
 
-### getHTokenCount
+-   `getHTokenBySymbol(string memory symbol) public view returns (address)`: Returns the address of an HToken by its symbol.
 
-The `getHTokenCount` function returns the total number of HToken instances created by the factory.
+Usage
+-----
 
-
-`function getHTokenCount() public view returns (uint256)`
-
-### getHTokenAtIndex
-
-The `getHTokenAtIndex` function returns the address of the HToken instance at the specified index.
-
-
-`function getHTokenAtIndex(uint256 index) public view returns (address)`
-
-### getHTokenNameAtIndex
-
-The `getHTokenNameAtIndex` function returns the name of the HToken instance at the specified index.
-
-
-`function getHTokenNameAtIndex(uint256 index) public view returns (string memory)`
-
-### getHTokenSymbolAtIndex
-
-The `getHTokenSymbolAtIndex` function returns the symbol of the HToken instance at the specified index.
-
-
-`function getHTokenSymbolAtIndex(uint256 index) public view returns (string memory)`
-
-### getHTokenByName
-
-The `getHTokenByName` function returns the address of the HToken instance with the specified name.
-
-
-`function getHTokenByName(string memory name) public view returns (address)`
-
-### getHTokenBySymbol
-
-The `getHTokenBySymbol` function returns the address of the HToken instance with the specified symbol.
-
-
-`function getHTokenBySymbol(string memory symbol) public view returns (address)`
-
-Events
-------
-
-### HTokenCreated
-
-Emitted when a new HToken instance is created.
-
-
-`event HTokenCreated(address hTokenAddress, string name, string symbol)`
-
-Prerequisites
--------------
-
--   The `HToken` contract representing a gold-backed token.
-
-Dependencies
-------------
-
--   `HToken`: The gold-backed token contract.
--   `IERC20`: Interface for the PAX Gold (PAXG) token.
+1.  Deploy the `HTokenFactory` contract, providing the PAX Gold ERC20 token address as a constructor parameter.
+2.  Call the `createHToken` function to create a new HToken instance, specifying the name, symbol, initial deposit, and initial supply as arguments.
+3.  Use the various getter functions like `getHTokenCount`, `getHTokenDetailsByIndex`, `getHTokenIndexByAddress`, `getHTokenByName`, and `getHTokenBySymbol` to retrieve information about the created HToken instances.
