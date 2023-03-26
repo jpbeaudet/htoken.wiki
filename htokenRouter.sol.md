@@ -1,70 +1,35 @@
 HTokenRouter
 ============
 
-`HTokenRouter` is a contract that enables users to swap one HToken for another. This contract interacts with the `HTokenFactory` contract to verify that the provided HToken addresses are valid.
+`HTokenRouter` is a smart contract that allows users to swap between different HToken instances. It is built on the Ethereum blockchain using Solidity programming language and interacts with the `HTokenFactory` and `HToken` contracts.
 
-Features
---------
+Contract Overview
+-----------------
 
--   Verifies if a given HToken is valid.
--   Swaps one HToken for another HToken.
+### Variables
 
-Functions
----------
+-   `factory`: A public variable representing the `HTokenFactory` contract.
 
 ### Constructor
 
-The constructor initializes the HTokenRouter contract with the HTokenFactory contract address.
+-   `constructor(HTokenFactory _factory)`: Initializes the `HTokenRouter` contract with the address of the `HTokenFactory` contract.
 
+### Functions
 
-`constructor(HTokenFactory _factory)`
+-   `isValidHTK(address htk) public view returns (bool)`: Checks whether the given address is a valid HToken contract.
 
-### isValidHTK
+-   `getUserBalances(address user) public view returns (uint256[] memory)`: Returns an array of HToken balances for a specific user.
 
-The `isValidHTK` function checks if the given HToken address is valid by comparing it with the HToken address stored in the factory contract.
+-   `swapExactHTKForHTK(address fromHTK, uint256 fromAmount, address toHTK) public nonReentrant`: Swaps a specific amount of one HToken for another HToken.
 
+### Events
 
-`function isValidHTK(address htk) public view returns (bool)`
+-   `Swap`: An event emitted when a swap occurs, containing the user's address, the amount of input HToken, the address of the input HToken, the address of the output HToken, and the amount of output HToken.
 
-### swapExactHTKForHTK
+Usage
+-----
 
-The `swapExactHTKForHTK` function allows users to swap one HToken for another by specifying the HToken addresses and the amount to swap. The function ensures that both HToken addresses are valid and that the user has enough balance of the `fromHTK` token.
-
-```
-
-function swapExactHTKForHTK(
-    address fromHTK,
-    uint256 fromAmount,
-    address toHTK
-) public
-```
-
-Events
-------
-
-### Swap
-
-Emitted when a successful swap between two HTokens occurs.
-
-```
-
-event Swap(
-    address indexed user,
-    uint256 amount,
-    address indexed fromHTK,
-    address indexed toHTK,
-    uint256 toAmount
-)
-```
-
-Prerequisites
--------------
-
--   The `HToken` contract representing a gold-backed token.
--   The `HTokenFactory` contract for creating and managing HToken instances.
-
-Dependencies
-------------
-
--   `HToken`: The gold-backed token contract.
--   `HTokenFactory`: The contract for creating and managing HToken instances.
+1.  Deploy the `HTokenRouter` contract, providing the `HTokenFactory` contract address as a constructor parameter.
+2.  Call the `isValidHTK` function to check if a given address is a valid HToken contract.
+3.  Call the `getUserBalances` function to get an array of HToken balances for a specific user.
+4.  Call the `swapExactHTKForHTK` function to swap a specific amount of one HToken for another HToken, specifying the input HToken address, the amount to swap, and the output HToken address as arguments.
